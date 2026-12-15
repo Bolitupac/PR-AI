@@ -29,7 +29,11 @@ php artisan package:discover --ansi || true
 php artisan storage:link || true
 
 if [ "${RUN_MIGRATIONS:-true}" = "true" ]; then
-    php artisan migrate --force || echo "WARNING: migrations failed or database is unavailable."
+    if [ -n "${DB_URL_UNPOOLED:-}" ]; then
+        DB_URL="$DB_URL_UNPOOLED" php artisan migrate --force || echo "WARNING: migrations failed or database is unavailable."
+    else
+        php artisan migrate --force || echo "WARNING: migrations failed or database is unavailable."
+    fi
 fi
 
 exec /usr/bin/supervisord -c /etc/supervisor/conf.d/supervisord.conf
