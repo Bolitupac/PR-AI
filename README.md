@@ -23,7 +23,7 @@
   <img src="https://img.shields.io/badge/JavaScript-ES2022-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
   <img src="https://img.shields.io/badge/CSS3-Vanilla-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS">
   <img src="https://img.shields.io/badge/Vite-5.x-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite">
-  <img src="https://img.shields.io/badge/PostgreSQL-Supabase-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL">
+  <img src="https://img.shields.io/badge/PostgreSQL-Neon-00E599?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL">
   <img src="https://img.shields.io/badge/OpenAI-GPT--4o-412991?style=for-the-badge&logo=openai&logoColor=white" alt="OpenAI">
   <img src="https://img.shields.io/badge/DeepSeek-AI-0066FF?style=for-the-badge&logo=deepseek&logoColor=white" alt="DeepSeek">
   <img src="https://img.shields.io/badge/GitHub-OAuth-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub">
@@ -105,7 +105,7 @@
 |---|---|
 | **Framework** | Laravel 12 (PHP 8.2+) |
 | **Frontend Bundler** | Vite 5.x |
-| **Database** | Supabase (PostgreSQL) |
+| **Database** | Neon (PostgreSQL) |
 | **CSS** | Vanilla CSS — Glassmorphism, custom dark/light themes |
 | **AI — Chat & Audit** | OpenAI API (GPT-4o, GPT-4o-mini) |
 | **AI — Alternative** | DeepSeek API (DeepSeek Coder/Chat) |
@@ -140,7 +140,7 @@ Ensure you have the following installed on your machine:
 - PHP >= 8.2
 - Composer
 - Node.js & npm
-- PostgreSQL or a Supabase account
+- PostgreSQL or a Neon account
 
 ### 2. Install Dependencies
 ```bash
@@ -162,15 +162,13 @@ cp .env.example .env
 ```
 Open the `.env` file and configure:
 
-- **Database (Supabase/PostgreSQL):**
+- **Database (Neon/PostgreSQL):**
   ```env
   DB_CONNECTION=pgsql
-  DB_HOST=your-supabase-db-host
-  DB_PORT=5432
-  DB_DATABASE=postgres
-  DB_USERNAME=postgres
-  DB_PASSWORD=your-supabase-password
+  DB_URL="postgresql://USER:PASSWORD@HOST/neondb?sslmode=require&channel_binding=require"
+  DB_URL_UNPOOLED="postgresql://USER:PASSWORD@DIRECT_HOST/neondb?sslmode=require&channel_binding=require"
   ```
+  Use the pooled URL for application traffic and the unpooled URL for schema migrations and database dumps. Keep both URLs in environment variables; never commit credentials.
 - **AI service keys:**
   ```env
   OPENAI_API_KEY=your_openai_api_key
@@ -192,7 +190,7 @@ Open the `.env` file and configure:
 # Generate the application encryption key
 php artisan key:generate
 
-# Run database migrations to set up core tables (users, connections, chats, messages, etc.)
+# Run database migrations to set up core tables (use DB_URL_UNPOOLED for migrations)
 php artisan migrate
 ```
 
